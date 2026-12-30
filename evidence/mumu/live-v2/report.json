@@ -1,0 +1,21 @@
+{
+  "apkSha256": "5dfa78dd7fafde1bfc09c949fe599bfb0cfc604183e43efe72a7f2fad6d539c4",
+  "serial": "127.0.0.1:16384",
+  "mode": "live",
+  "round": "live-v2",
+  "steps": [
+    "初次打开配对页",
+    "免数据线指引、网络诊断和重新检查正常",
+    "USB 一键填入地址",
+    "独立临时库已绑定，电脑在线，无演示标识",
+    "仅提交一次，安卓显示和电脑数据库回复都与本次随机串吻合",
+    "返回任务列表可见同一任务",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "answerMatched": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true
+}

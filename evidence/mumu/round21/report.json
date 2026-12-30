@@ -1,0 +1,29 @@
+{
+  "apkSha256": "248819da04505f96aec6fd2dcced3e23da1c8a8b368750e15383fe6ebaebd126",
+  "serial": "127.0.0.1:16480",
+  "mode": "demo",
+  "round": "round21",
+  "steps": [
+    "已核对安装后 APK 与发布包哈希相同",
+    "独立演示库临时配对",
+    "单次交办任务完成并回传",
+    "安装包内听写数字：125页、230人正确转换，三五人和七八页保持原样",
+    "首次追加要求送达失败，手机提示重试；再点一次后只送达一次",
+    "模拟登录错误后电脑暂停；恢复后可从手机重新处理被阻止的任务",
+    "手机解除配对并勾选清理，确认电脑撤销且任务记录与文件全部删除"
+  ],
+  "installedApkVerified": true,
+  "purgeVerified": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "appRemoved": true,
+  "serverClosed": true,
+  "tempRemoved": true,
+  "requests": {
+    "summary": 4,
+    "delta": 17,
+    "other": 17
+  }
+}

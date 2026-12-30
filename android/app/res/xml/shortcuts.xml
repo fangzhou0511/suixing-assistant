@@ -1,0 +1,14 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="voice" android:shortcutShortLabel="@string/voice" android:icon="@mipmap/launcher">
+        <intent android:action="cn.personal.codexassistant.voice" android:targetPackage="cn.personal.codexassistant" android:targetClass="cn.personal.codexassistant.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="doc" android:shortcutShortLabel="@string/doc" android:icon="@mipmap/launcher">
+        <intent android:action="cn.personal.codexassistant.doc" android:targetPackage="cn.personal.codexassistant" android:targetClass="cn.personal.codexassistant.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="mail" android:shortcutShortLabel="@string/mail" android:icon="@mipmap/launcher">
+        <intent android:action="cn.personal.codexassistant.mail" android:targetPackage="cn.personal.codexassistant" android:targetClass="cn.personal.codexassistant.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="tasks" android:shortcutShortLabel="@string/tasks" android:icon="@mipmap/launcher">
+        <intent android:action="cn.personal.codexassistant.tasks" android:targetPackage="cn.personal.codexassistant" android:targetClass="cn.personal.codexassistant.MainActivity"/>
+    </shortcut>
+</shortcuts>

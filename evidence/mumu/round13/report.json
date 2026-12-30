@@ -1,0 +1,24 @@
+{
+  "apkSha256": "e755dd5f1b1d7b98252771838c397a38d3db9c8a50d0c0cb3c423a9e3c53f54f",
+  "serial": "127.0.0.1:16480",
+  "mode": "demo",
+  "round": "round13",
+  "steps": [
+    "已核对安装后 APK 与当轮构建哈希相同",
+    "独立演示库临时配对",
+    "单次交办任务完成并回传",
+    "安卓分享新建并切回初始草稿",
+    "听写面板文字暂存恢复，使用键盘模拟录入",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "requests": {
+    "summary": 3,
+    "delta": 3,
+    "other": 14
+  }
+}

@@ -1,0 +1,2 @@
+# Keep files byte for byte. Windows scripts need CRLF and release checks compare exact contents.
+* -text

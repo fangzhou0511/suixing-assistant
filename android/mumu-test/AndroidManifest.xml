@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.personal.codexassistant.test">
+    <application android:testOnly="true" android:label="随行助手离线验收"/>
+    <instrumentation android:name=".Probe" android:targetPackage="cn.personal.codexassistant"/>
+</manifest>

@@ -1,0 +1,8 @@
+=== RUN   TestPrivateGateway
+--- PASS: TestPrivateGateway (0.02s)
+=== RUN   TestDeniedIdentity
+--- PASS: TestDeniedIdentity (0.00s)
+=== RUN   TestAuthURL
+--- PASS: TestAuthURL (0.00s)
+PASS
+ok  	suixing.local/privatenet	0.420s

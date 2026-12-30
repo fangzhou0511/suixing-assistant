@@ -1,0 +1,25 @@
+{
+  "apkSha256": "44c608e71994d81326c721f39d3db5812692316dd72bc7a79f0393059ff8b53b",
+  "serial": "127.0.0.1:16480",
+  "mode": "demo",
+  "round": "round15",
+  "steps": [
+    "已核对安装后 APK 与当轮构建哈希相同",
+    "独立演示库临时配对",
+    "单次交办任务完成并回传",
+    "浏览电脑已授权的合成子目录并精确选择",
+    "只批准已选文件并验收此轮回传",
+    "打开当日与本周用量面板",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "requests": {
+    "summary": 3,
+    "delta": 8,
+    "other": 19
+  }
+}

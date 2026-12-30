@@ -1,0 +1,25 @@
+{
+  "apkSha256": "3a2d04a7d0d77db33b7921ae5cdb7e996db95f7b6790715baff39db45805f2d8",
+  "serial": "127.0.0.1:16480",
+  "mode": "demo",
+  "round": "round19",
+  "steps": [
+    "已核对安装后 APK 与当轮构建哈希相同",
+    "独立演示库临时配对",
+    "单次交办任务完成并回传",
+    "全屏听写进入与关闭，不开启麦克风",
+    "自定义卡片移动、简洁模式、舒展密度",
+    "已确认桌面小组件注册，独立调用任务入口进入列表",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "requests": {
+    "summary": 5,
+    "delta": 3,
+    "other": 16
+  }
+}

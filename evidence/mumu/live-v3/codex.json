@@ -1,0 +1,19 @@
+{
+  "version": "codex-cli 0.167.0",
+  "login": "ChatGPT",
+  "apkSha256": "afa7467398902ac75a9b77b87eccf2fe562c82259f9e7345e5ab0101cd088d32",
+  "completedAt": "2026-12-29T16:35:36.118Z",
+  "elapsedMs": 5288,
+  "matchingReply": true,
+  "threadCreated": true,
+  "ephemeral": true,
+  "isolatedStore": true,
+  "completedCount": 1,
+  "usage": {
+    "totalTokens": 17269,
+    "inputTokens": 17259,
+    "cachedInputTokens": 0,
+    "outputTokens": 10,
+    "reasoningOutputTokens": 0
+  }
+}

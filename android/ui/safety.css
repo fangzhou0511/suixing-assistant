@@ -1,0 +1,14 @@
+.safe-links .tile,.safe-hero .tile{background:linear-gradient(150deg,#65caff,#2476ef 65%,#425ad7)}
+.safe-links [data-action=safe-permissions] .tile{background:linear-gradient(145deg,#8f8efb,#6554e2)}
+.safe-links [data-action=safe-health] .tile{background:linear-gradient(145deg,#4fd9bf,#079567)}
+.safe-hero{display:flex;gap:12px;align-items:center;border-radius:18px;padding:15px;background:var(--tint)}
+.safe-hero h3{margin-bottom:3px}
+.safe-hint{border-radius:15px;padding:13px;font-size:14px;color:var(--warn);background:var(--wm)}
+.safe-scopes .privacy{padding-block:12px}
+.safe-scopes .privacy:disabled{opacity:1;color:var(--sub)}
+.safe-scopes .privacy .badge{font-weight:400}
+.safe-audit .entry{padding-block:11px;min-height:54px}
+.safe-audit .entry small{font-variant-numeric:tabular-nums;color:var(--sub);margin:0 0 3px}
+.safe-audit .entry .long{font-size:15px;line-height:1.45}
+.safe-checks .kv{align-items:flex-start;gap:12px;padding-block:9px}
+.safe-checks .kv b{flex:1;text-align:right;font-size:14px;font-weight:550;font-variant-numeric:tabular-nums}

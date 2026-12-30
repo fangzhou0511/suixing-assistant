@@ -1,0 +1,10 @@
+{
+  "apkSha256": "464e867c29a60bd6f8ca054eb8c74f987bcb4afde9c21f54a60e729989e84d27",
+  "serial": "127.0.0.1:16384",
+  "mode": "demo",
+  "round": "round0",
+  "steps": [],
+  "passed": false,
+  "failure": "随行助手界面未加载",
+  "reverseRemoved": true
+}

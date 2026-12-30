@@ -1,0 +1,23 @@
+{
+  "version": "codex-cli 0.167.0",
+  "login": "ChatGPT",
+  "checkedAt": "2026-12-29T14:31:38.038Z",
+  "elapsedMs": 5472,
+  "events": [
+    "thread.started",
+    "turn.started",
+    "item.completed",
+    "turn.completed"
+  ],
+  "usage": {
+    "input_tokens": 12180,
+    "cached_input_tokens": 8576,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 30,
+    "reasoning_output_tokens": 0
+  },
+  "nonceMatched": true,
+  "exact": true,
+  "unchanged": true,
+  "ok": true
+}

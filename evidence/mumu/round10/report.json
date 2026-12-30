@@ -1,0 +1,26 @@
+{
+  "apkSha256": "37f12a11e80468d0b4b3ebcaa50ecd64f12e2c3e4f0c94caebf24153da73212b",
+  "serial": "127.0.0.1:16480",
+  "mode": "demo",
+  "round": "round10",
+  "steps": [
+    "已核对安装后 APK 与当轮构建哈希相同",
+    "临时配对成功，独立演示库无生产任务",
+    "单次交办，任务已完成，手机收到回复",
+    "任务列表可见",
+    "深色切换及首页显示",
+    "邮件置首，显示日程快捷任务",
+    "还原浅色",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "requests": {
+    "summary": 6,
+    "delta": 3,
+    "other": 16
+  }
+}

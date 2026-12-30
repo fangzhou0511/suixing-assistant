@@ -1,0 +1,28 @@
+{
+  "apkSha256": "afa7467398902ac75a9b77b87eccf2fe562c82259f9e7345e5ab0101cd088d32",
+  "serial": "127.0.0.1:16480",
+  "mode": "demo",
+  "round": "round12",
+  "steps": [
+    "已核对安装后 APK 与当轮构建哈希相同",
+    "临时配对成功，独立演示库无生产任务",
+    "单次交办，任务已完成，手机收到回复",
+    "任务列表可见",
+    "无系统密码时禁止开启应用锁",
+    "读取电脑开放给本机的五类权限",
+    "操作记录含本机事件",
+    "检查版本相同，演示不调用模型",
+    "屏幕保护可切换且原生窗口标记同步",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "requests": {
+    "summary": 4,
+    "delta": 3,
+    "other": 17
+  }
+}

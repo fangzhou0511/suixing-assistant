@@ -1,0 +1,6 @@
+.tk-wave{width:86px;height:86px;display:grid;place-items:center;margin:12px auto;border-radius:50%;background:linear-gradient(142deg,#54c9ff,#0068fa 64%,#7048ff);color:white;box-shadow:0 10px 26px #287dff30}
+.tk-window h3{text-align:center;font-size:17px;margin:6px 0}
+.tk-tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:14px;margin:0}
+.tk-tags span{background:var(--soft,#458dff16);padding:4px 7px;border-radius:10px;max-width:100%;overflow-wrap:anywhere}
+.answer>.spread{flex-wrap:wrap;row-gap:4px}
+.tk-read{gap:4px;display:flex;align-items:center}

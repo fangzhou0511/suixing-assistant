@@ -1,0 +1,27 @@
+{
+  "apkSha256": "fdddfcfe4fdc0a03188a5eb4bfd4d94b93b75ca02b6aad5f41ea547e82fa15b1",
+  "serial": "127.0.0.1:16480",
+  "mode": "demo",
+  "round": "round11",
+  "steps": [
+    "已核对安装后 APK 与当轮构建哈希相同",
+    "临时配对成功，独立演示库无生产任务",
+    "单次交办，任务已完成，手机收到回复",
+    "任务列表可见",
+    "查看本机历史任务",
+    "文件中心显示样本及空间占用",
+    "手机隔离进程实际渲染 PDF 两页",
+    "清理未被引用的上传副本",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "requests": {
+    "summary": 4,
+    "delta": 3,
+    "other": 19
+  }
+}

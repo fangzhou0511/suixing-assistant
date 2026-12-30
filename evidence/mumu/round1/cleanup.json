@@ -1,0 +1,12 @@
+{
+  "apkSha256": "464e867c29a60bd6f8ca054eb8c74f987bcb4afde9c21f54a60e729989e84d27",
+  "serial": "127.0.0.1:16384",
+  "mode": "demo",
+  "round": "round1",
+  "steps": [
+    "手机解除配对并确认电脑撤销"
+  ],
+  "passed": true,
+  "reverseRemoved": true,
+  "testRemoved": true
+}

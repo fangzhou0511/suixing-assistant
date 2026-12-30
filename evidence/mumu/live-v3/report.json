@@ -1,0 +1,45 @@
+{
+  "apkSha256": "afa7467398902ac75a9b77b87eccf2fe562c82259f9e7345e5ab0101cd088d32",
+  "serial": "127.0.0.1:16480",
+  "mode": "live",
+  "round": "live-v3",
+  "transport": "MuMu adb reverse",
+  "steps": [
+    "已安装并核对待发布 APK 哈希",
+    "仅配对指定 MuMu 临时实例，ChatGPT 登录及交互协议已核对",
+    "只提交一次，手机、电脑和模型返回的合成校验串完全一致",
+    "任务列表与实际请求一致",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "passed": true,
+  "installedApkVerified": true,
+  "submitted": true,
+  "submittedAt": "2026-12-29T16:35:30.724Z",
+  "codex": {
+    "version": "codex-cli 0.167.0",
+    "login": "ChatGPT",
+    "apkSha256": "afa7467398902ac75a9b77b87eccf2fe562c82259f9e7345e5ab0101cd088d32",
+    "completedAt": "2026-12-29T16:35:36.118Z",
+    "elapsedMs": 5288,
+    "matchingReply": true,
+    "threadCreated": true,
+    "ephemeral": true,
+    "isolatedStore": true,
+    "completedCount": 1,
+    "usage": {
+      "totalTokens": 17269,
+      "inputTokens": 17259,
+      "cachedInputTokens": 0,
+      "outputTokens": 10,
+      "reasoningOutputTokens": 0
+    }
+  },
+  "answerMatched": true,
+  "desktopRevoked": true,
+  "androidUnpaired": true,
+  "serverClosed": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "appRemoved": true,
+  "tempRemoved": true
+}

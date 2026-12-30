@@ -1,0 +1,28 @@
+{
+  "apkSha256": "248819da04505f96aec6fd2dcced3e23da1c8a8b368750e15383fe6ebaebd126",
+  "serial": "127.0.0.1:16480",
+  "mode": "demo",
+  "round": "backup-v6",
+  "steps": [
+    "已核对安装后 APK 与发布包哈希相同",
+    "独立演示库临时配对",
+    "安卓系统文件选择器导出密码加密的测试设置",
+    "清空后重新选取文件并核对导入，恢复偏好，临时配对保持，未产生任何任务",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "desktopRevoked": true,
+  "androidUnpaired": true,
+  "passed": true,
+  "submitted": false,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "appRemoved": true,
+  "serverClosed": true,
+  "tempRemoved": true,
+  "requests": {
+    "summary": 6,
+    "delta": 0,
+    "other": 20
+  }
+}

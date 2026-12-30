@@ -1,0 +1,5 @@
+.ds-open{min-height:40px;font-size:14px;gap:5px;display:flex;align-items:center;white-space:nowrap}
+.ds-line{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;margin:3px 2px 0}
+.ds-line .text{padding:4px 7px}
+[data-action=ds-load] {min-width:0;max-width:calc(100% - 48px);text-align:left}
+[data-action=ds-load] small{display:block;margin-top:4px}

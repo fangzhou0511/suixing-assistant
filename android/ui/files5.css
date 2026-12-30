@@ -1,0 +1,32 @@
+.f5-intro{border-radius:14px;background:var(--bubble);color:var(--a);padding-bottom:2px;margin:6px 0 8px}
+.f5-intro small{display:block;color:var(--sub);padding:0 10px 8px;line-height:1.5}
+.f5-intro .entry{padding:8px 10px;font-size:14px;color:inherit;min-height:44px;width:100%;border:0}
+.f5-browser .row{margin-bottom:6px}
+.f5-browser .text{min-height:38px;font-size:14px}
+.f5-browser .f5-tabs{margin-bottom:2px;border-bottom:1px solid var(--line)}
+.f5-tabs .text{flex:1;color:var(--sub);white-space:nowrap;padding:0 5px}
+.f5-tabs .text[aria-pressed=true]{color:var(--a);font-weight:bold}
+.f5-tabs .text[aria-pressed=true]:after{content:"";display:block;background:var(--blue);height:2px;width:28px;margin:3px auto -5px}
+#f5-items{max-height:min(43vh,420px);overflow:auto;overscroll-behavior:contain}
+#f5-items .entry{min-height:56px;width:100%;padding:10px 3px;gap:10px;border-bottom:1px solid var(--line)}
+#f5-items [aria-pressed=true]{color:var(--a);background:var(--tint)}
+#f5-items .note{padding:15px 0}
+.f5-foot{padding-top:10px}
+.f5-revisions section{border-radius:18px;background:var(--bubble);padding:5px 11px 2px;margin-bottom:9px}
+.f5-revisions section .entry{padding:9px 0;background:transparent;width:100%}
+.f5-revisions section [aria-pressed=true]{color:var(--a)}
+.f5-revisions .text{padding:0 2px;font-size:14px}
+.f5-diff{font-size:14px;line-height:1.52}
+.f5-line{display:flex;gap:9px;padding:7px 9px;white-space:pre-wrap;border-radius:8px;user-select:text}
+.f5-line.minus{background:#ff55551a;color:#ac2727}
+.f5-line.add{background:#14c4841a;color:#137251}
+[data-appearance=dark] .f5-line.minus{color:#ffa7a7}
+[data-appearance=dark] .f5-line.add{color:#77e9bb}
+.f5-stat{padding:15px 14px;background:var(--bubble);border-radius:17px}
+.f5-stat p{padding:8px 0;font-size:14px;color:var(--sub)}
+.f5-stat strong{font-size:29px;font-weight:650;color:var(--ink)}
+.f5-warning{padding:12px 14px;border-radius:15px;background:#ffac301c;font-size:14px}
+.f5-count{display:block;margin:8px 0 0;color:var(--sub)}
+
+.f5-tabs .text{position:relative;gap:0}
+.f5-tabs .text[aria-pressed=true]:after{position:absolute;bottom:4px;left:calc(50% - 14px);margin:0}

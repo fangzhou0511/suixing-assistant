@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="console" content="@@NONCE@@"><title>随行助手 · 电脑控制台</title>
+<link rel="stylesheet" href="/panel.css"><script defer src="/panel.js"></script></head>
+<body><header><div class="brand"><svg viewBox="0 0 44 44"><path d="M7 23h7l4-13 6 23 5-18 3 8h5" stroke="white" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>随行助手</div><span>电脑控制台</span><b id="local">仅本机可见</b></header>
+<main><section class="intro"><div><div class="kicker"><i id="dot"></i><span id="label">正在检查</span></div>
+<h1 id="title">连接家里的电脑</h1><p id="desc">正在检查当前电脑的私网状态和 Codex 登录。</p><div class="actions">
+<button id="link" disabled>检查中</button><button id="retry" class="minor">重新连接</button></div>
+<p id="note" class="note"></p></div>
+<svg class="art" viewBox="0 0 400 256" aria-hidden="true">
+<defs><linearGradient id="frame" x2="0.3" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#e9f3ff"/><stop offset="1" stop-color="#94aaca"/></linearGradient>
+<linearGradient id="sky" x1=".2" x2=".6" y2="1"><stop stop-color="#0376ff"/><stop offset=".58" stop-color="#8edaff"/><stop offset="1" stop-color="#effbff"/></linearGradient>
+<linearGradient id="hill" x2=".86" y2=".7"><stop stop-color="#aad4ff"/><stop offset=".38" stop-color="#4297ff"/><stop offset="1" stop-color="#3e38d8"/></linearGradient>
+<linearGradient id="light" x2=".7" y2="1"><stop stop-color="#e3feff"/><stop offset="1" stop-color="#247bfa"/></linearGradient></defs>
+<g transform="translate(45,19)"><path d="M115 172h51l7 28h14q6 0 6 5h-104q0-5 6-5h13z" fill="url(#frame)"/>
+<rect x="6" y="7" width="270" height="170" rx="16" fill="#9cb1cb"/><rect x="4" y="3" width="270" height="170" rx="16" fill="url(#frame)" stroke="white" stroke-width="2"/>
+<rect x="12" y="11" width="254" height="143" rx="10" fill="url(#sky)"/>
+<path d="M12 132C61 105 65 41 141 75s82 0 125-38v96H12z" fill="url(#light)"/>
+<path d="M12 73c90-13 95 94 195 30 23-16 36-24 59-23v65q0 9-10 9H22q-10 0-10-10z" fill="url(#hill)"/>
+<g transform="translate(241,65) rotate(9 48 78)"><rect width="85" height="165" rx="20" fill="#849bc1"/><rect x="-3" y="-2" width="85" height="165" rx="20" fill="url(#frame)" stroke="#fff" stroke-width="2"/><rect x="2" y="3" width="75" height="155" rx="16" fill="url(#hill)"/><rect x="25" y="9" width="27" height="7" fill="#1c3049" rx="4"/><path d="M22 81h8l6-20 9 39 6-24 3 5h7" fill="none" stroke="white" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></g></g>
+<path d="M64 124C-3 160 20 212 97 212s113-50 193-23" fill="none" stroke="#5cb0fc" stroke-dasharray="4 8" stroke-linecap="round" stroke-width="3"/>
+<circle cx="72" cy="118" r="8" fill="#30d49b" stroke="#fff" stroke-width="3"/></svg>
+</section>
+<div class="cards"><section><h2>手机接入</h2><p>安卓先连上同一 Tailscale 私网，再分别扫码。</p>
+<div class="step"><span>1</span><div><strong>安装随行助手</strong><small>用手机相机扫码，在浏览器下载</small></div><button id="apk" disabled>安装码</button></div>
+<div class="step"><span>2</span><div><strong>绑定这台电脑</strong><small>打开随行助手，点“扫描电脑配对码”</small></div><button id="invite" disabled>生成配对码</button></div>
+<div id="devices"></div><div class="row" id="staleRow" hidden><span id="stale"></span><button id="purge" class="text red">清理</button></div><small id="accessHelp" hidden>配对后可在「权限」中按手机开放个人资料、代码、邮件或日历。</small></section>
+<section><h2>这台电脑</h2><div class="row"><span>Codex 登录</span><b id="model">检查中</b><button class="text" id="check">检查</button></div>
+<div class="row"><span>任务状态</span><b id="jobs">等待</b><button class="text" id="pause">暂停</button></div>
+<div class="row" id="startupRow" hidden><span>登录 Windows 时启动</span><button id="startup" role="switch" aria-label="登录时启动" aria-checked="false"></button></div>
+<div class="row"><span>接电时保持唤醒</span><button id="power" role="switch" aria-label="接电时保持唤醒" aria-checked="false"></button></div>
+<small>仅在私网就绪并接单时生效，屏幕可正常关闭。合盖、主动睡眠或注销会影响连接。</small>
+</section></div><footer><span>使用当前 ChatGPT 登录 · 任务会消耗现有额度</span><button class="text red" id="stop">停止并退出</button></footer></main>
+<dialog id="popup"><h2 id="qrTitle"></h2><p id="qrHint"></p><canvas id="matrix"></canvas><div id="pin"></div><div class="address" id="address"></div><small id="timer"></small><button class="minor" id="dismiss">关闭</button></dialog>
+<dialog id="accessSheet" aria-labelledby="accessTitle">
+<h2 id="accessTitle">手机权限</h2><p id="accessDevice"></p>
+<small>仅对本次中转运行生效。修改会停止这台手机涉及对应权限的未完成任务。已保存的结果保留。</small>
+<div class="scopeGroup">
+<strong>只读办公服务</strong>
+<small id="accountState"></small>
+<label><input type="checkbox" id="accessMail"> 收件箱列表和邮件摘要</label>
+<label><input type="checkbox" id="accessCalendar"> 日程列表</label>
+<small>适用于电脑已授权的 Google 和 Microsoft 账号。手机点选后还需确认，才会为该任务读取正文。不会发送邮件或写入日历。</small>
+<details><summary>怎样连接电脑账号？</summary><small>按项目文件 docs/办公模块.md 中的桌面授权步骤配置。只在本机运行办公连接工具，手机不需要输入密钥。也可以直接分享邮件或日历文件。</small></details>
+</div>
+<div class="scopeGroup">
+<strong>电脑上的专用子目录</strong>
+<small>在资源管理器复制专用文件夹的完整路径，留空关闭。每次只处理顶层 1 至 12 份符合格式的文件，核对后才交给模型。只生成副本，不改原件。</small>
+<label for="accessFolder">资料文件夹</label>
+<input id="accessFolder" type="text" maxlength="500" placeholder="粘贴本机文件夹的绝对路径" autocomplete="off" spellcheck="false">
+<label for="accessProject">代码文件夹</label>
+<input id="accessProject" type="text" maxlength="500" placeholder="仅需交办的源码副本" autocomplete="off" spellcheck="false">
+<label><input type="checkbox" id="accessDesktop"> 允许在本机记事本打开成品摘要</label>
+<small>电脑屏幕前的人可能看到预览。此权限不提供桌面控制。</small>
+</div>
+<small id="limited"></small><p role="status" id="accessError"></p>
+<div class="actions"><button class="minor" id="cancelAccess">取消</button><button id="saveAccess">保存权限</button></div>
+</dialog>
+<div id="notice" role="status" hidden></div></body></html>

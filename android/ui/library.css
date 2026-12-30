@@ -1,0 +1,25 @@
+.lib-start{margin:12px 0}
+.lib-start .tile,.lib-files .tile{background:linear-gradient(150deg,#68ddff,#007aff 75%)}
+.lib-find{margin-bottom:12px}
+.lib-find input{flex:1;min-width:0}
+.lib-find button{flex:none;white-space:nowrap;min-width:66px}
+.lib-sheet .filters{margin-bottom:10px}
+.lib-sheet .filters button{padding:0 4px}
+.lib-meter{background:var(--tint);padding:13px 15px 12px;border-radius:18px;margin-bottom:4px}
+.lib-meter progress{display:block;width:100%;height:6px;border:0;border-radius:8px;overflow:hidden;margin:10px 0 7px;accent-color:var(--a)}
+.lib-meter progress::-webkit-progress-bar{background:var(--paper)}
+.lib-meter progress::-webkit-progress-value{background:var(--a);border-radius:8px}
+.lib-files .entry{padding-block:11px}
+.lib-pager{justify-content:center;gap:16px;padding-top:12px}
+.lib-pager button{padding:0 6px}
+.lib-text{background:var(--bg);padding:14px;margin-top:10px;border-radius:15px;line-height:1.75;overflow-wrap:anywhere;max-height:48vh;overflow:auto}
+.lib-canvas{background:white;border-radius:13px;overflow:auto;max-height:49vh;overscroll-behavior:contain;border:1px solid var(--line)}
+.lib-canvas button{padding:0;display:block;width:100%;min-height:0}
+.lib-canvas button[aria-pressed=true]{width:210%}
+.lib-canvas img{display:block;width:100%}
+.output [data-action=lib-output]{color:var(--a)}
+.lib-chip .grow{padding:5px 0;line-height:1.35}
+.lib-chip small{font-size:11.5px}
+.lib-chip .text{padding:0 5px}
+.lib-note{margin-top:10px;padding:0 3px}
+@media(max-width:375px){.output{flex-wrap:wrap}.output .grow{min-width:105px}}

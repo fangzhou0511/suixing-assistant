@@ -1,0 +1,13 @@
+{
+  "mode": "demo",
+  "measuredAt": "2026-12-29T14:43:52.615Z",
+  "taskCount": 30,
+  "hanCharactersPerAnswer": 5000,
+  "unit": "HTTP response body bytes, uncompressed",
+  "full": 464432,
+  "summary": 11222,
+  "detail": 15480,
+  "unchanged": 74,
+  "listReductionPercent": 97.6,
+  "repeatReductionPercent": 99.5
+}

@@ -1,0 +1,9 @@
+{
+  "checked": "2026-12-30T03:36:13.046Z",
+  "phase": "ready",
+  "loginVersion": "codex-cli 0.167.0",
+  "validCertificateForOwnName": true,
+  "downloadQRMatches": true,
+  "syntheticPairQRMatches": true,
+  "apkSha256": "248819da04505f96aec6fd2dcced3e23da1c8a8b368750e15383fe6ebaebd126"
+}

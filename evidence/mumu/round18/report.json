@@ -1,0 +1,24 @@
+{
+  "apkSha256": "b36d3cdacf6de75f58b819a8ee2b8dc386024304c764048cb4b6d0ed9b98d2b0",
+  "serial": "127.0.0.1:16480",
+  "mode": "demo",
+  "round": "round18",
+  "steps": [
+    "已核对安装后 APK 与当轮构建哈希相同",
+    "独立演示库临时配对",
+    "单次交办任务完成并回传",
+    "真实生成 Word，核对手机交付清单与版本入口",
+    "手机预览回读 Word 成品",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "requests": {
+    "summary": 3,
+    "delta": 4,
+    "other": 15
+  }
+}

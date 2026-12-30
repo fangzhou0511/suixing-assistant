@@ -1,0 +1,38 @@
+{
+  "mode": "wireless",
+  "instance": 3,
+  "startedAt": "2026-12-29T15:24:43.036Z",
+  "steps": [
+    "已核对隔离实例、正式安装包和本机控制台",
+    "安卓配对页空白，未覆盖已有设备",
+    "手机通过 Tailscale HTTPS 地址配对，电脑确认新增单台设备",
+    "已点按一次发送，等待结果，不自动重试",
+    "正式安卓结果与随机串完全匹配",
+    "手机已解除配对，电脑端核对设备已撤销"
+  ],
+  "submitted": true,
+  "passed": true,
+  "apkSha256": "5dfa78dd7fafde1bfc09c949fe599bfb0cfc604183e43efe72a7f2fad6d539c4",
+  "noReverse": true,
+  "privateDownloadVerified": true,
+  "installedApkVerified": true,
+  "privatePaired": true,
+  "submittedAt": "2026-12-29T15:24:55.762Z",
+  "answerMatched": true,
+  "elapsedMs": 6299,
+  "androidUnpaired": true,
+  "desktopRevoked": true,
+  "testRemoved": true,
+  "finishedAt": "2026-12-29T15:25:05.448Z",
+  "android": "MuMu Android 12",
+  "network": "Tailscale Android 1.106.7, HTTPS, simulated Wi-Fi",
+  "codex": {
+    "version": "codex-cli 0.167.0",
+    "login": "ChatGPT",
+    "ephemeral": true,
+    "isolatedStore": true,
+    "completedCount": 1,
+    "usageReported": true
+  },
+  "adb": "Android package installation, UI automation and verification only"
+}

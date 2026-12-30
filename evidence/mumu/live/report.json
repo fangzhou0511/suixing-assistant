@@ -1,0 +1,20 @@
+{
+  "apkSha256": "b7d303167ea7238c2e3adefff9833e9f9b4f797af115c0a63effcaf33379aa5a",
+  "serial": "127.0.0.1:16384",
+  "mode": "live",
+  "round": "live",
+  "steps": [
+    "初次打开配对页",
+    "USB 一键填入地址",
+    "独立临时库已绑定，电脑在线，无演示标识",
+    "仅提交一次，安卓显示和电脑数据库回复都与本次随机串吻合",
+    "返回任务列表可见同一任务",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "answerMatched": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true
+}

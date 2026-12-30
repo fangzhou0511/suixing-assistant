@@ -1,0 +1,43 @@
+{
+  "apkSha256": "248819da04505f96aec6fd2dcced3e23da1c8a8b368750e15383fe6ebaebd126",
+  "serial": "127.0.0.1:16480",
+  "mode": "live",
+  "round": "live-v6",
+  "steps": [
+    "已核对安装后 APK 与发布包哈希相同",
+    "独立临时库配对，连接电脑 ChatGPT 登录的 Codex",
+    "仅交办一次，手机、电脑与订阅模型随机校验串一致",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "codex": {
+    "version": "codex-cli 0.167.0",
+    "login": "ChatGPT",
+    "apkSha256": "248819da04505f96aec6fd2dcced3e23da1c8a8b368750e15383fe6ebaebd126",
+    "ephemeral": true,
+    "isolatedStore": true,
+    "completedCount": 1,
+    "completedAt": "2026-12-30T03:35:26.565Z",
+    "elapsedMs": 7142,
+    "matchingReply": true,
+    "threadCreated": true,
+    "usage": {
+      "totalTokens": 17267,
+      "inputTokens": 17258,
+      "cachedInputTokens": 4992,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 9,
+      "reasoningOutputTokens": 0
+    }
+  },
+  "answerMatched": true,
+  "desktopRevoked": true,
+  "androidUnpaired": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "appRemoved": true,
+  "serverClosed": true,
+  "tempRemoved": true
+}

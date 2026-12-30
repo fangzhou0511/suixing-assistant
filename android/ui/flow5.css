@@ -1,0 +1,3 @@
+.fl-meta{display:grid;gap:10px;margin:10px 0}
+.fl-meta small{color:var(--sub);font-weight:500}
+.ds-line .text{display:inline-flex;align-items:center;gap:5px;min-height:40px;font-weight:550}

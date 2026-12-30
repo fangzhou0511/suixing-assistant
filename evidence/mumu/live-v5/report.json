@@ -1,0 +1,39 @@
+{
+  "apkSha256": "e517ad0a8125a1c27adf20b3bc38207b962f85df671678ae46684b49d6b8d4e5",
+  "serial": "127.0.0.1:16480",
+  "mode": "live",
+  "round": "live-v5",
+  "steps": [
+    "已核对安装后 APK 与当轮构建哈希相同",
+    "独立临时库配对，连接电脑 ChatGPT 登录的 Codex",
+    "仅交办一次，手机、电脑与订阅模型随机校验串一致",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "transport": "MuMu adb reverse",
+  "codex": {
+    "version": "codex-cli 0.167.0",
+    "login": "ChatGPT",
+    "ephemeral": true,
+    "isolatedStore": true,
+    "completedAt": "2026-12-30T02:29:01.567Z",
+    "elapsedMs": 6517,
+    "matchingReply": true,
+    "threadCreated": true,
+    "usage": {
+      "totalTokens": 17291,
+      "inputTokens": 17281,
+      "cachedInputTokens": 0,
+      "outputTokens": 10,
+      "reasoningOutputTokens": 0
+    }
+  },
+  "answerMatched": true,
+  "androidUnpaired": true,
+  "desktopRevoked": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "serverClosed": true
+}

@@ -1,0 +1,28 @@
+{
+  "apkSha256": "73cfd5c639e858684e059ca83341dadb550a81c3edfafd6702f72b0bafbdc9fc",
+  "serial": "127.0.0.1:16480",
+  "mode": "demo",
+  "round": "round7",
+  "steps": [
+    "已核对安装后 APK 与当轮构建哈希相同",
+    "临时配对成功，独立演示库无生产任务",
+    "切换实时跟进，保留通知渠道",
+    "应用退到后台，检测到任务待确认通知",
+    "回答后回后台，收到任务完成通知",
+    "单次交办，任务已完成，手机收到回复",
+    "任务结束后空闲 5.2 秒无请求",
+    "中断网络后重连，原任务仍只有一条",
+    "任务列表可见",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "installedApkVerified": true,
+  "passed": true,
+  "submitted": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "requests": {
+    "summary": 8,
+    "delta": 1,
+    "other": 28
+  }
+}

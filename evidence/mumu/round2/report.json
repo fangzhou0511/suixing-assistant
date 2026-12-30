@@ -1,0 +1,34 @@
+{
+  "apkSha256": "b0f24f3c495a089c3a95dd1c084b32f8a09f9cf1ea8ead4ac9e48c7a36f31f36",
+  "serial": "127.0.0.1:16384",
+  "mode": "demo",
+  "round": "round2",
+  "steps": [
+    "初次打开配对页",
+    "USB 一键填入地址",
+    "配对成功，演示标识可见",
+    "提交测试任务，仅执行一次，已收到模拟结果",
+    "观察到摘要和增量同步，已完成任务静置 4.8 秒、后台 6.5 秒均无新增请求，恢复后同步",
+    "返回任务列表可见同一任务",
+    "外部分享文本仅填入草稿",
+    "桌面快捷操作直达任务列表",
+    "手机解除配对并确认电脑撤销"
+  ],
+  "foregroundIdle": {
+    "ms": 4800,
+    "requests": 0
+  },
+  "background": {
+    "ms": 6500,
+    "requests": 0
+  },
+  "resumedRequests": 4,
+  "passed": true,
+  "reverseRemoved": true,
+  "testRemoved": true,
+  "requests": {
+    "summary": 5,
+    "delta": 1,
+    "other": 16
+  }
+}
