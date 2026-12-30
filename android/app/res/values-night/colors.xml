@@ -1,0 +1,7 @@
+<resources>
+    <color name="widget_bg">#F21C1C1E</color>
+    <color name="widget_ink">#F5F5F7</color>
+    <color name="widget_main">#F5F5F7</color>
+    <color name="widget_on_main">#1C1C1E</color>
+    <color name="widget_track">#48484A</color>
+</resources>

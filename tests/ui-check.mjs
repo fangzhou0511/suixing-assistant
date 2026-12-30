@@ -87,7 +87,7 @@ p.setDefaultTimeout(2700);
 p.on('pageerror',err=>errors.push(err.message));
 await p.route('**/*',async route=>{
   const u=new URL(route.request().url()),fn=u.pathname.slice(1)||'index.html';
-  if(!/^(index\.html|(?:ui|icons|voice-pro|style-pro|library|safety|drafts5|chat5|files5|flow5|talk5|design5|assistant5|office5|backup5)\.(?:js|css))$/.test(fn))return route.abort();
+  if(!/^(index\.html|(?:ui|icons|tiles|voice-pro|style-pro|library|safety|drafts5|chat5|files5|flow5|talk5|design5|assistant5|office5|backup5)\.(?:js|css))$/.test(fn))return route.abort();
   const contentType=fn.endsWith('.html')?'text/html':fn.endsWith('.css')?'text/css':'application/javascript';
   await route.fulfill({body:readFileSync(new URL('../android/ui/'+fn,import.meta.url)),contentType:contentType+'; charset=utf-8'})
 });

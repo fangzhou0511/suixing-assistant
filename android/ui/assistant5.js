@@ -1,7 +1,7 @@
 'use strict';
 const Assistant5=(()=>{
   const item=(a,svg,title,note,k='')=>btn(a,tile(svg)+'<span class="grow"><b>'+esc(title)+'</b><small>'+esc(note)+'</small></span>'+ic('right',17),'entry',k);
-  const prefs=()=>'<div class="list">'+item('a5-prefs','spark','个人偏好',s.personalPrefs?'已启用 · 新任务按偏好处理':'语言、语气、篇幅和输出习惯')+'</div>';
+  const prefs=()=>'<div class="list">'+item('a5-prefs','person','个人偏好',s.personalPrefs?'已启用 · 新任务按偏好处理':'语言、语气、篇幅和输出习惯')+'</div>';
   function configure(){
     openDialog('个人偏好','<div class="stack"><p class="sub">保存后会随新交办发给电脑，并可能交给 Codex。听写录音和本地识别不带偏好。请勿填写密码或个人证件。</p>'+
       '<label>希望助手怎样回答<textarea rows="5" id="a5-pref" maxlength="1000" placeholder="例如，用中文回答，先说结论，邮件简短自然。">'+esc(s.personalPrefs)+'</textarea></label>'+
@@ -39,7 +39,7 @@ const Assistant5=(()=>{
       '<p class="sub">请核对实际回复地址、称呼、日期、附件及承诺，再到邮箱中粘贴并发送。</p>'+
       btn('copy-answer','复制草稿','light wide')+'</section>';
   }
-  const office=()=>'<div class="list">'+item('a5-mail','mail','邮件工作台','选择原信、核对回复、回看草稿')+item('a5-auto','cal','定时与多步任务','选电脑时间或立即运行 · 使用现有订阅')+'</div>';
+  const office=()=>'<div class="list">'+item('a5-mail','mail','邮件工作台','选择原信、核对回复、回看草稿')+item('a5-auto','clock','定时与多步任务','选电脑时间或立即运行 · 使用现有订阅')+'</div>';
   const fmt=f=>({docx:'Word',md:'Markdown',txt:'纯文本'})[f]||'在任务中回复';
   const time=d=>d.time==='now'?'立即执行一次':'每天 '+d.time+' · 电脑时间 · 最多 '+d.limit+' 次';
   const summary=d=>time(d)+'\n'+d.steps.map((t,i)=>(i+1)+'. '+t).join('\n')+'\n结果：'+fmt(d.format)+(d.preferences?'\n个人偏好：'+d.preferences:'');

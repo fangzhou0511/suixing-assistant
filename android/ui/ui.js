@@ -79,7 +79,7 @@ function dt(v,full=false){
 }
 function size(n){return !Number.isFinite(n)||n<0?'':n>1048575?(n/1048576).toFixed(1)+' MB':n>1023?Math.round(n/1024)+' KB':n+' B'}
 function badge(t){const [label,cls]=states[t.state]||['待核实','warn'];return `<span class="badge ${cls}">${label}</span>`}
-function tile(key){return `<span class="tile ${esc(key)}">${ic(methods[key]?.[1]||({review:'shield',reminder:'bell'})[key]||key,21)}</span>`}
+function tile(key){return `<span class="tile ${esc(key)}">${tileGlyph(methods[key]?.[1]||({review:'shield',reminder:'bell'})[key]||key,26)}</span>`}
 function icon(action,svg,label,key=''){return `<button type="button" data-action="${action}" data-key="${esc(key)}" aria-label="${esc(label)}" class="icon">${ic(svg)}</button>`}
 function btn(action,label,cls='text',key=''){return `<button type="button" class="${cls}" data-action="${action}" data-key="${esc(key)}">${label}</button>`}
 function section(title,extra=''){return `<div class="section"><h2>${esc(title)}</h2>${extra}</div>`}
@@ -234,7 +234,7 @@ function header(){
 function nav(){
   const count=s.tasks.filter(review).length;
   if(['detail','reminders','inbox'].includes(s.page))return '';
-  return [['home','wave','交办'],['tasks','list','任务'],['office','grid','办公'],['device','pc','设备']].map(([id,svg,label])=>`<button data-action="${id}" aria-current="${s.page===id?'page':'false'}" class="${s.page===id?'sel':''}"><i>${ic(svg,23)}</i>${label}${id==='tasks'&&count?`<span class="count">${Math.min(99,count)}</span>`:''}</button>`).join('');
+  return [['home','compose','交办'],['tasks','tasks','任务'],['office','bag','办公'],['device','pc','设备']].map(([id,svg,label])=>`<button data-action="${id}" aria-current="${s.page===id?'page':'false'}" class="${s.page===id?'sel':''}"><i>${(s.page===id?glyph:ic)(svg,25)}</i>${label}${id==='tasks'&&count?`<span class="count">${Math.min(99,count)}</span>`:''}</button>`).join('');
 }
 function banners(){
   let a='';
@@ -613,7 +613,7 @@ function previousTurns(t){
 }
 function detailPage(){
   const t=s.task,p=t.pending;
-  const files=(t.files||[]).map(f=>`<div class="row output">${tile('file')}<div class="grow"><b class="two">${esc(f.name)}</b><small>${size(f.size)}</small></div>${s.status?.capabilities?.desktop?btn('preview','电脑预览','text',f.id):''}${Library.previewButton(f,t)}${icon('download','save','保存到手机',f.id)}</div>`).join('');
+  const files=(t.files||[]).map(f=>`<div class="row output">${tile(fileKind(f.name))}<div class="grow"><b class="two">${esc(f.name)}</b><small>${size(f.size)}</small></div>${s.status?.capabilities?.desktop?btn('preview','电脑预览','text',f.id):''}${Library.previewButton(f,t)}${icon('download','save','保存到手机',f.id)}</div>`).join('');
   const pending=p&&t.state==='waiting'?`<section class="panel approval" aria-label="等待确认">
     <div class="row">${ic('shield',20)}<h3>${esc(p.title)}</h3></div><p class="long">${esc(p.detail)}</p>
     <small>${dt(p.expiresAt,true)} 前有效 · 超时不会批准</small>
@@ -695,7 +695,7 @@ function mode(key,source=null,sourceName='',template=false){
     if(!options.length)return toast('没有获准的此类项目，请在电脑端配置');
     const next={key,source,sourceName,template};
     if(options.length===1&&!hasUserContent())return selectProject(options[0].id,next);
-    return openDialog('选择可用项目',options.map(x=>btn('for-mode',tile('folder')+esc(x.name),'entry',x.id)).join(''),next);
+    return openDialog('选择可用项目','<div class="list">'+options.map(x=>btn('for-mode',tile('folder')+esc(x.name),'entry',x.id)).join('')+'</div>',next);
   }
   const d=s.draft;
   if(pristineTemplate()&&d.template!==key){d.prompt='';delete d.template}
@@ -879,13 +879,13 @@ async function addReminder(e){
 function chooseProject(){
   if(!draftGuard())return;
   if(!s.projects.length)return toast('尚无项目，请先重连电脑');
-  openDialog('选择项目',s.projects.map(p=>`<button class="entry" data-action="project-id" data-key="${esc(p.id)}">${tile('folder')}<span class="grow"><b>${esc(p.name)}</b><small>${esc(p.description)}</small></span>${p.id===s.draft.projectId?ic('check'):''}</button>`).join(''));
+  openDialog('选择项目','<div class="list">'+s.projects.map(p=>`<button class="entry" data-action="project-id" data-key="${esc(p.id)}">${tile('folder')}<span class="grow"><b>${esc(p.name)}</b><small>${esc(p.description)}</small></span>${p.id===s.draft.projectId?ic('check'):''}</button>`).join('')+'</div>');
 }
 function chooseAction(){
   if(!draftGuard())return;
   const p=project();if(!p)return chooseProject();
   const notes={inspect:'阅读资料、回答问题',document:'生成文档、表格或演示稿',develop:'仅在授权的工作副本修改',email:'只生成回复草稿',calendar:'生成可导入的日程'};
-  openDialog('选择任务类型',p.actions.filter(k=>methods[k]).map(k=>`<button class="entry" data-action="quick" data-key="${k}">${tile(k)}<span class="grow"><b>${methods[k][0]}</b><small>${notes[k]}</small></span>${k===s.draft.action?ic('check'):''}</button>`).join(''));
+  openDialog('选择任务类型','<div class="list">'+p.actions.filter(k=>methods[k]).map(k=>`<button class="entry" data-action="quick" data-key="${k}">${tile(k)}<span class="grow"><b>${methods[k][0]}</b><small>${notes[k]}</small></span>${k===s.draft.action?ic('check'):''}</button>`).join('')+'</div>');
 }
 function resolvePending(){
   openDialog('核对上次提交',`<p class="sub">首页刷新后会查找相同编号的任务。重试只会使用原编号。放弃核对后请勿重复发送已被电脑接收的任务。</p><div class="row">${btn('forget-pending','放弃核对','danger grow')}${btn('retry','原编号重试','primary grow')}</div>`);

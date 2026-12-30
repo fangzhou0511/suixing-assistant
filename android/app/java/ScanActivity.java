@@ -49,13 +49,13 @@ public final class ScanActivity extends Activity implements SurfaceHolder.Callba
             float edge=Math.min(width*.73f,Math.min(height*.49f,dp(324)));
             float x=(width-edge)/2,y=(height-edge)/2;
             paint.setStyle(Paint.Style.FILL);
-            paint.setColor(0x9706172B);
+            paint.setColor(0x99000000);
             c.drawRect(0,0,width,y,paint);
             c.drawRect(0,y,x,y+edge,paint);
             c.drawRect(x+edge,y,width,y+edge,paint);
             c.drawRect(0,y+edge,width,height,paint);
             paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(dp(3.5f));
-            paint.setColor(0xffcce9ff);paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setColor(0xffffffff);paint.setStrokeCap(Paint.Cap.ROUND);
             c.save();c.translate(width/2f,height/2f);
             for(int i=0;i<4;i++){
                 float a=-edge/2,b=a+edge*.12f;
@@ -68,7 +68,7 @@ public final class ScanActivity extends Activity implements SurfaceHolder.Callba
         Button btn=new Button(this);
         GradientDrawable bg=new GradientDrawable();
         bg.setColor(0xf2ffffff);bg.setCornerRadius(dp(26));
-        btn.setBackground(bg);btn.setTextColor(0xff0764d5);btn.setTextSize(15);
+        btn.setBackground(bg);btn.setTextColor(0xff1c1c1e);btn.setTextSize(15);
         btn.setMinHeight(dp(50));btn.setPadding(dp(18),0,dp(18),0);btn.setText(label);
         return btn;
     }

@@ -53,7 +53,7 @@ const Files5=(()=>{
     rows.innerHTML=c.items.map((f,i)=>{
       const checked=c.chosen.has(f.path);
       return '<button class="entry" data-action="f5-item" data-key="'+i+'" '+(f.dir?'':'aria-pressed="'+checked+'"')+'>'+
-        tile(f.dir?'folder':'file')+'<span class="grow"><b class="two">'+esc(f.name)+'</b><small class="two">'+
+        tile(f.dir?'folder':fileKind(f.name))+'<span class="grow"><b class="two">'+esc(f.name)+'</b><small class="two">'+
         (paged?(f.dir?'文件夹':size(f.size))+' · '+dt(f.modified,true):esc(f.path))+'</small></span>'+
         ic(f.dir?'right':checked?'check':'plus',18)+'</button>';
     }).join('')||(paged?'<p class="note">没有匹配的目录或可用文件</p>':'<p class="note">这里暂时没有文件</p>');
@@ -175,7 +175,7 @@ const Files5=(()=>{
     },true)
   }
   function usageEntry(){
-    return '<div class="list"><button class="entry" data-action="f5-usage">'+tile('list')+
+    return '<div class="list"><button class="entry" data-action="f5-usage">'+tile('chart')+
       '<span class="grow"><b>本机任务用量</b><small>今日与本周 · 仅统计已记录的数据</small></span>'+ic('right',17)+'</button></div>';
   }
   const number=x=>Number.isSafeInteger(x)&&x>=0?x.toLocaleString('zh-CN'):'—';

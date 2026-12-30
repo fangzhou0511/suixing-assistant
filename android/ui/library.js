@@ -39,7 +39,7 @@ const Library=(()=>{
       </div>`;
     let rows=items.length?'<div class="lib-files">'+items.map((f,i)=>history?
       `<button class="entry" data-action="lib-task" data-key="${i}">${tile(f.action)}<span class="grow"><b class="two">${esc(f.prompt)}</b><small>${dt(f.createdAt,true)} · ${esc(nameOf(f.projectId))}</small></span>${badge(f)}</button>`:
-      `<button class="entry" data-action="lib-file" data-key="${i}">${tile('file')}<span class="grow"><b class="two">${esc(f.name)}</b>
+      `<button class="entry" data-action="lib-file" data-key="${i}">${tile(fileKind(f.name))}<span class="grow"><b class="two">${esc(f.name)}</b>
         <small>${label(f.kind)} · ${size(f.size)} · ${dt(f.createdAt,true)}${canRemove(f)?' · 可清理':''}</small></span>${ic('right',18)}</button>`
       ).join('')+'</div>':empty(history?'list':'folder',ctx.query?'没有匹配项':history?'暂无历史任务':'这里还没有文件',ctx.query?'试试更短的关键词。':history?'已交办的任务会出现在这里。':'上传资料或生成成品后可在这里查看。');
     if(!history)rows=capacity(data)+rows;
@@ -67,7 +67,7 @@ const Library=(()=>{
   function describe(file,ctx){
     const text=Files5.releasable(file)?'被 '+file.refCount+' 个已结束任务引用，可单独释放上传副本。':canRemove(file)?'当前未被任务或本机草稿使用。':file.kind==='upload'?'此文件被引用或正在使用，不能直接清理。':'这里只保存电脑生成的副本。';
     openDialog('文件详情',`<div class="stack">
-       <div class="row">${tile('file')}<div class="grow"><b>${esc(file.name)}</b><p class="note">${label(file.kind)} · ${size(file.size)}</p></div></div>
+       <div class="row">${tile(fileKind(file.name))}<div class="grow"><b>${esc(file.name)}</b><p class="note">${label(file.kind)} · ${size(file.size)}</p></div></div>
        <p class="note">${esc(nameOf(file.projectId))} · ${dt(file.createdAt,true)}</p>
        ${previewable(file.name)?btn('lib-preview','在手机预览','primary wide'):''}
        ${btn('lib-save',ic('save',18)+'保存到手机','light wide')}

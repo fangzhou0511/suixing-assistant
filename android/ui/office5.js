@@ -9,7 +9,7 @@ const Office5=(()=>{
  const entry=()=>'<div class="list of5"><button class="entry" data-action="of-tools">'+tile('file')+'<span class="grow"><b>文档工具</b><small>本地识别、模板、图表和演示稿</small></span>'+ic('right',17)+'</button></div>';
  function tools(){
    if(!draftGuard())return;
-   openDialog('文档工具','<div class="stack"><div class="list">'+choices.map(([key,title,note])=>btn('of-choose',tile(key==='scan'?'scan':'file')+'<span class="grow"><b>'+title+'</b><small>'+note+'</small></span>'+ic('right',15),'entry',key)).join('')+
+   openDialog('文档工具','<div class="stack"><div class="list">'+choices.map(([key,title,note])=>btn('of-choose',tile(key==='scan'?'scan':fileKind('.'+key))+'<span class="grow"><b>'+title+'</b><small>'+note+'</small></span>'+ic('right',15),'entry',key)).join('')+
      '</div><label class="check"><input type="checkbox" id="of-template">沿用同格式附件的模板样式</label><p class="note">请把样本放在首份同格式附件，样本正文也可能交给模型。仅转用支持的样式，复杂母版需复核。本地识别忽略模板选项。</p></div>')
  }
  function choose(k){

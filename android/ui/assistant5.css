@@ -1,8 +1,8 @@
 .a5-tags{display:flex;flex-wrap:wrap;gap:8px}
 .a5-tags .light{font-size:14px;min-height:42px}
-.a5-pref{color:var(--a);display:flex;align-items:center;gap:6px;min-height:40px;margin-top:4px;padding:0 10px;background:var(--tint);border-radius:16px}
-.a5-pref[aria-checked=false]{color:var(--sub);background:var(--line)}
-@media(max-width:455px){.ds-line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;margin-top:8px}.ds-line .text{justify-content:center;min-height:44px;border-radius:16px;background:var(--paper);padding:4px 2px}}
+.a5-pref{color:var(--a);display:flex;align-items:center;gap:6px;min-height:40px;margin-top:4px;padding:0 14px;background:var(--main);color:var(--on-main);border-radius:20px}
+.a5-pref[aria-checked=false]{color:var(--ink);background:var(--fill)}
+@media(max-width:455px){.ds-line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.ds-line .text{justify-content:center;min-height:46px;border-radius:23px;background:var(--paper);padding:4px 2px}}
 #a5-steps{display:grid;gap:10px}
 #a5-clock label{flex:1}
 #a5-clock input,#a5-format{display:block;width:100%;min-width:0}

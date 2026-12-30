@@ -18,7 +18,7 @@ final class Appearance {
     @SuppressWarnings("deprecation")
     static void apply(Activity activity,WebView web,boolean dark){
         Window window=activity.getWindow();
-        int top=dark?0xff111723:0xffedf4ff,bottom=dark?0xff0e1016:0xfff4f6fa;
+        int top=dark?0xff000000:0xfff2f2f7,bottom=top;
         web.setBackgroundColor(top);
         if(web.getParent() instanceof View){
             android.graphics.drawable.GradientDrawable tint=new android.graphics.drawable.GradientDrawable(

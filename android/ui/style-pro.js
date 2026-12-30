@@ -37,7 +37,7 @@ const StylePro=(()=>{
       '<div class="quick sp-'+visible.length+'">'+visible.map(id=>btn('quick',tile(id)+actionLabels[id],'',id)).join('')+'</div>';
   }
   function settings(){
-    return section('外观与首页')+'<div class="list"><button class="entry" data-action="sp-theme">'+tile('screen')+
+    return section('外观与首页')+'<div class="list"><button class="entry" data-action="sp-theme">'+tile('contrast')+
       '<span class="grow"><b>外观</b><small>'+modes[snapshot().mode]+'</small></span>'+ic('right',17)+'</button>'+
       '<button class="entry" data-action="sp-arrange">'+tile('grid')+
       '<span class="grow"><b>首页快捷任务</b><small>已显示 '+snapshot().shown.length+' 项 · 自定义顺序</small></span>'+ic('right',17)+'</button></div>';
@@ -55,7 +55,7 @@ const StylePro=(()=>{
     const dark=choice==='dark'||choice==='auto'&&(s.info.darkSystem??scheme.matches);
     document.documentElement.dataset.appearance=dark?'dark':'light';
     const tag=document.querySelector('meta[name="theme-color"]');
-    if(tag)tag.content=dark?'#111723':'#edf4ff';
+    if(tag)tag.content=dark?'#000000':'#f2f2f7';
     native('appearance',{dark}).catch(()=>{});
   }
   function system(data){s.info.darkSystem=!!data.dark;apply()}

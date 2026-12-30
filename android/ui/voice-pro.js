@@ -20,8 +20,8 @@ const VoicePro=(()=>{
     return '<button class="entry" data-action="'+key+'">'+tile(image)+'<span class="grow"><b>'+esc(label)+'</b><small>'+esc(detail)+'</small></span>'+ic('right',17)+'</button>';
   }
   function settings(){
-    return row('vp-terms','edit','个人词库',snapshot().terms.length+' 条 · 校正常用词的听写结果')+
-      row('vp-commands','wave','快捷指令',snapshot().commands.length+' 条 · 用短语填入整段要求');
+    return row('vp-terms','book','个人词库',snapshot().terms.length+' 条 · 校正常用词的听写结果')+
+      row('vp-commands','bolt','快捷指令',snapshot().commands.length+' 条 · 用短语填入整段要求');
   }
   function choices(options,field){
     const terms=snapshot().terms;

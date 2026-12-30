@@ -1,102 +1,116 @@
 'use strict';
+/* Original glyphs on one 24-point grid. Line set for controls, solid set for the selected tab. Tile art is in tiles.js.
+   Nothing here is copied from SF Symbols, whose licence limits it to Apple platforms. */
 const paths = {
-  eye:'M1.5 12Q6 4.5 12 4.5T22.5 12Q18 19.5 12 19.5T1.5 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z',
-  conceal:'M3 3l18 18M2 12q2-4 5-5.5m3-1.6 2-.4q6 0 10 7.5l-3 4m-3 2.5q-7 3-14-6.5M9 10a3.5 3.5 0 0 0 5 5',
-  cell:'M4 17v3M9 13v7m5-12v12m5-16v16',
-  expand:'M4 10V5h5m6 0h5v5m0 4v5h-5m-6 0H4v-5',
+  eye:'M2.4 11.3C3.7 9 7 5.2 12 5.2s8.3 3.8 9.6 6.1a1.4 1.4 0 0 1 0 1.4C20.3 15 17 18.8 12 18.8s-8.3-3.8-9.6-6.1a1.4 1.4 0 0 1 0-1.4ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  conceal:'M10 5.4a10 10 0 0 1 2-.2c5 0 8.3 3.8 9.6 6.1a1.4 1.4 0 0 1 0 1.4 16 16 0 0 1-2.5 3.1M6.4 7.3a15.6 15.6 0 0 0-4 4 1.4 1.4 0 0 0 0 1.4C3.7 15 7 18.8 12 18.8c1.7 0 3.2-.4 4.5-1.1M9.9 10a3 3 0 0 0 4.1 4.2M4 3.5l16.5 17',
+  cell:'M4 16.5v3M9.3 13v6.5M14.7 9v10.5M20 4.5v15',
+  expand:'M14.5 4H20v5.5M20 4l-6.5 6.5M9.5 20H4v-5.5M4 20l6.5-6.5',
   clear:'M5 12h14',
-  return:'m9 5-7 7 7 7m-6-7h12a6 6 0 0 1 6 6v1',
-  wifi:'M2 8a15 15 0 0 1 20 0M5.5 11.5a10 10 0 0 1 13 0M9 15a5 5 0 0 1 6 0M12 19h.01',
-  list:'M9.5 5.5h11m-11 6.5h11m-11 6.5h11M3 5l1.5 1.5L7 3.5M3 11.5 4.5 13 7 10M3 18l1.5 1.5 2.5-3',
-  screen:'M4 4h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V6q0-2 2-2Zm8 14v3m-5 0h10',
-  mic:'M8 6a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0ZM4.5 11.5a7.5 7.5 0 0 0 15 0M12 19v3',
-  send:'M12 20V4M5 11l7-7 7 7', arrow:'M4 12h16m-6-6 6 6-6 6', back:'m15 4-8 8 8 8',
-  wave:'M3 10v4m4.5-8v12M12 3v18m4.5-15v12m4.5-8v4',
-  home:'M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2Z',
-  tasks:'M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 2h6a1 1 0 0 1 1 1v3H8V3a1 1 0 0 1 1-1ZM8 11h8m-8 5h5',
-  grid:'M4 3h5a1 1 0 0 1 1 1v6H3V4a1 1 0 0 1 1-1Zm11 0h5a1 1 0 0 1 1 1v6h-7V4a1 1 0 0 1 1-1ZM3 14h7v7H4a1 1 0 0 1-1-1Zm11 0h7v6a1 1 0 0 1-1 1h-6Z',
-  pc:'M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm8 14v3m-5 0h10',
-  down:'m6 9 6 6 6-6', right:'m9 6 6 6-6 6', x:'M6 6l12 12M18 6 6 18', plus:'M12 5v14M5 12h14',
-  pin:'m20 10-9 9a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8',
-  file:'M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 13h8m-8 4h5',
-  folder:'M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18',
-  mail:'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 7l9 7 9-7',
-  cal:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm-2 5h18M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',
-  code:'m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
-  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',
-  bell:'M18 9a6 6 0 1 0-12 0c0 6-3 6-3 9h18c0-3-3-3-3-9ZM10 21q2 2 4 0',
-  lock:'M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM8 10V7a4 4 0 1 1 8 0v3m-4 4v3',
-  scan:'M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4M3 12h18',
-  refresh:'M20.5 9A9 9 0 1 0 21 14m0-11v6h-6',
-  check:'m4 12 5 5L20 6', shield:'m12 2 8 3v6q0 7-8 11-8-4-8-11V5ZM8 12l3 3 5-6',
-  copy:'M8 9a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1ZM15 5V3H3v12h2',
-  save:'M12 3v12l-5-5m5 5 5-5M4 15v5h16v-5',
-  stop:'M7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z',
-  edit:'m15 4 5 5L9 20l-6 1 1-6ZM14 21h7',
-  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
-  note:'M12 3 3 8v12l9-5 9 5V8ZM3 8l9 5 9-5m-9 5v2',
-  more:'M5 12h.25M12 12h.25M19 12h.25',
-  power:'M9 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16V5H9Zm13 5v4M13 7l-4 6h4l-2 4',
-  link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
-  out:'M10 3H4v18h6m4-4 5-5-5-5m5 5H8',
-  alert:'M12 3 2 20h20ZM12 9v4m0 3v.2',
-  spark:'M10 4q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8ZM19 2v6m-3-3h6'
+  return:'M8.5 5 4 9.5 8.5 14M4 9.5h10.5a5 5 0 0 1 0 10H11',
+  wifi:'M2.5 9a14 14 0 0 1 19 0M5.8 12.5a9.2 9.2 0 0 1 12.4 0M9 16a4.4 4.4 0 0 1 6 0M12 19.3h.01',
+  list:'M10.5 6h10M10.5 12h10M10.5 18h10M3 6l1.6 1.6 2.9-3.3M3 12l1.6 1.6 2.9-3.3M3 18l1.6 1.6 2.9-3.3',
+  screen:'M5 4h14a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 19 17H5a2.5 2.5 0 0 1-2.5-2.5v-8A2.5 2.5 0 0 1 5 4ZM12 17v3.5M8 20.5h8',
+  mic:'M12 2.8a3.5 3.5 0 0 1 3.5 3.5v5.2a3.5 3.5 0 0 1-7 0V6.3A3.5 3.5 0 0 1 12 2.8ZM5 11.3a7 7 0 0 0 14 0M12 18.3v2.9M8.8 21.2h6.4',
+  send:'M12 19.5v-15M5.5 11 12 4.5l6.5 6.5', arrow:'M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5', back:'M15 4.5 7.5 12l7.5 7.5',
+  wave:'M3.5 10.5v3M7.7 7v10M12 3.5v17M16.3 7.5v9M20.5 10.5v3',
+  home:'M3.5 11 12 3.5l8.5 7.5M5.5 9.3v9.2A2 2 0 0 0 7.5 20.5h9a2 2 0 0 0 2-2V9.3M9.7 20.5v-6h4.6v6',
+  tasks:'M8.5 4.5h-1A2.5 2.5 0 0 0 5 7v11.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V7a2.5 2.5 0 0 0-2.5-2.5h-1M10 2.8h4a1.5 1.5 0 0 1 1.5 1.5v.7A1.5 1.5 0 0 1 14 6.5h-4A1.5 1.5 0 0 1 8.5 5v-.7A1.5 1.5 0 0 1 10 2.8ZM9 13.5l2.2 2.2 4-4.5',
+  grid:'M5.5 3.5h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2ZM15.5 3.5h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2ZM5.5 13.5h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2ZM15.5 13.5h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z',
+  down:'M5.5 9 12 15.5 18.5 9', right:'M9 5.5 15.5 12 9 18.5', x:'M6 6l12 12M18 6 6 18', plus:'M12 4.5v15M4.5 12h15',
+  pin:'M19.8 10.6l-8.3 8.3a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7',
+  file:'M13.5 2.8H7a2.5 2.5 0 0 0-2.5 2.5v13.4A2.5 2.5 0 0 0 7 21.2h10a2.5 2.5 0 0 0 2.5-2.5V8.8ZM13.5 2.8v4.5A1.5 1.5 0 0 0 15 8.8h4.5M8.5 13h7M8.5 16.7H13',
+  folder:'M3 7a2.5 2.5 0 0 1 2.5-2.5h3.3a2 2 0 0 1 1.4.6l.9.8a2 2 0 0 0 1.4.6h6A2.5 2.5 0 0 1 21 9v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17ZM3 10.3h18',
+  mail:'M5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9A2.5 2.5 0 0 1 5.5 5ZM3.6 6.5l7 5.8a2.2 2.2 0 0 0 2.8 0l7-5.8',
+  cal:'M6 4.5h12A2.5 2.5 0 0 1 20.5 7v11a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V7A2.5 2.5 0 0 1 6 4.5ZM3.5 9.5h17M8 2.8v3M16 2.8v3M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01',
+  code:'M8 6.5 2.5 12 8 17.5M16 6.5l5.5 5.5-5.5 5.5M13.8 4.5l-3.6 15',
+  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 6.8V12l3.5 2.2',
+  bell:'M12 3a5.8 5.8 0 0 1 5.8 5.8c0 3.7 1 5.3 2.1 6.7.6.8.1 1.8-.8 1.8H4.9c-.9 0-1.4-1-.8-1.8 1.1-1.4 2.1-3 2.1-6.7A5.8 5.8 0 0 1 12 3ZM9.7 20.3a2.7 2.7 0 0 0 4.6 0',
+  lock:'M7.5 10h9a2.5 2.5 0 0 1 2.5 2.5V18a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18v-5.5A2.5 2.5 0 0 1 7.5 10ZM8 10V7a4 4 0 0 1 8 0v3',
+  scan:'M4 8.5v-2A2.5 2.5 0 0 1 6.5 4h2M15.5 4h2A2.5 2.5 0 0 1 20 6.5v2M20 15.5v2a2.5 2.5 0 0 1-2.5 2.5h-2M8.5 20h-2A2.5 2.5 0 0 1 4 17.5v-2M8.3 8.3h2.5v2.5H8.3ZM13.5 8.3h2.2v2.5M13.3 15.7h2.4v-2.4M8.3 13.3v2.4h2.2',
+  refresh:'M19.8 13a7.9 7.9 0 1 1-1.7-6L20 8.9M20.2 4v5h-5',
+  check:'M4.5 12.5l5 5L19.5 6.5', shield:'M12 2.9l6.7 2.5a1.2 1.2 0 0 1 .8 1.1v4.7c0 4.7-3 7.8-6.9 9.7a1.3 1.3 0 0 1-1.2 0c-3.9-1.9-6.9-5-6.9-9.7V6.5a1.2 1.2 0 0 1 .8-1.1ZM8.5 12l2.5 2.5 4.5-5',
+  copy:'M10.5 8h7a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 8 18.5v-8A2.5 2.5 0 0 1 10.5 8ZM16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v8A2.5 2.5 0 0 0 6.5 16H8',
+  save:'M12 3v11.5M7.8 10.5l4.2 4.2 4.2-4.2M8 7.5H7A2.5 2.5 0 0 0 4.5 10v8A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-8A2.5 2.5 0 0 0 17 7.5h-1',
+  stop:'M8 5.5h8A2.5 2.5 0 0 1 18.5 8v8a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 16V8A2.5 2.5 0 0 1 8 5.5Z',
+  edit:'M16 4.3a2 2 0 0 1 2.8 0l.9.9a2 2 0 0 1 0 2.8L8.6 19.1l-4.6.9.9-4.6ZM13.8 6.5l3.7 3.7',
+  compose:'M20 12.5V17a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h4.5M18.4 3.3a1.63 1.63 0 0 1 2.3 2.3l-8.3 8.3-3 .7.7-3Z',
+  search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15.3 15.3l5.2 5.2',
+  note:'M6.5 3.5h11A2.5 2.5 0 0 1 20 6v12a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18V6a2.5 2.5 0 0 1 2.5-2.5ZM8 8.5h8M8 12.3h8M8 16h4.5',
+  more:'M5 12h.01M12 12h.01M19 12h.01',
+  power:'M12 3.5v8M7.3 6.2a7.5 7.5 0 1 0 9.4 0',
+  link:'M10 13.5a4.5 4.5 0 0 0 6.4 0l3-3A4.5 4.5 0 0 0 13 4.1l-1.2 1.2M14 10.5a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2',
+  out:'M10 4H7a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 0 7 20h3M10 12h10.5M16.5 8l4 4-4 4',
+  alert:'M10.3 4.2a2 2 0 0 1 3.4 0l7.3 12.7a2 2 0 0 1-1.7 3H4.7a2 2 0 0 1-1.7-3ZM12 9.5v4M12 16.6h.01',
+  spark:'M10 4.5c.7 5 2.5 6.8 7.5 7.5-5 .7-6.8 2.5-7.5 7.5-.7-5-2.5-6.8-7.5-7.5 5-.7 6.8-2.5 7.5-7.5ZM18.5 2.8v4.4M16.3 5h4.4M19 17v3.2M17.4 18.6h3.2',
+  bag:'M5.5 7.5h13A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5V10a2.5 2.5 0 0 1 2.5-2.5ZM8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 12.7h18M12 11.7v2',
+  contrast:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 3v18'
 };
+paths.pc=paths.screen;
+const solids = {
+  sheet:'<path d="M5.7 3h12.6A2.7 2.7 0 0 1 21 5.7v2.8H3V5.7A2.7 2.7 0 0 1 5.7 3ZM3 10.1h5.7v4.3H3ZM10.3 10.1H21v4.3H10.3ZM3 16h5.7v5h-3A2.7 2.7 0 0 1 3 18.3ZM10.3 16H21v2.3a2.7 2.7 0 0 1-2.7 2.7h-8Z"/>',
+  slides:'<path d="M4.7 3.5h14.6A2.7 2.7 0 0 1 22 6.2v8.6a2.7 2.7 0 0 1-2.7 2.7H4.7A2.7 2.7 0 0 1 2 14.8V6.2a2.7 2.7 0 0 1 2.7-2.7ZM10 7.7v5.6a.6.6 0 0 0 .9.5l4.7-2.8a.6.6 0 0 0 0-1l-4.7-2.8a.6.6 0 0 0-.9.5ZM7.5 19.2h9a.8.8 0 0 1 0 1.6h-9a.8.8 0 0 1 0-1.6Z"/>',
+  picture:'<path d="M5 3.5h14a3 3 0 0 1 3 3v8.3l-3.6-3.5a2.2 2.2 0 0 0-3.1 0l-3.6 3.6-1.5-1.4a2.2 2.2 0 0 0-3 0L2 18V6.5a3 3 0 0 1 3-3ZM8 6.7a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM22 17.2v.3a3 3 0 0 1-3 3H5a3 3 0 0 1-2.7-1.7l6-4.1a.5.5 0 0 1 .7 0l2 2a1 1 0 0 0 1.4 0l4.2-4.2a.5.5 0 0 1 .7 0Z"/>',
+  chart:'<path d="M5 12h1.8A1.5 1.5 0 0 1 8.3 13.5v5.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19v-5.5A1.5 1.5 0 0 1 5 12ZM11.1 3.5h1.8A1.5 1.5 0 0 1 14.4 5v14a1.5 1.5 0 0 1-1.5 1.5h-1.8A1.5 1.5 0 0 1 9.6 19V5a1.5 1.5 0 0 1 1.5-1.5ZM17.2 8H19a1.5 1.5 0 0 1 1.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5h-1.8a1.5 1.5 0 0 1-1.5-1.5V9.5A1.5 1.5 0 0 1 17.2 8Z"/>',
+  person:'<path d="M12 2.7a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2ZM12 13.5c4.8 0 8.5 2.5 8.5 5.7 0 1.2-.9 2-2.1 2H5.6c-1.2 0-2.1-.8-2.1-2 0-3.2 3.7-5.7 8.5-5.7Z"/>',
+  heart:'<path d="M12 20.9c-.4 0-.8-.1-1.1-.4C5.3 16.3 2.3 13 2.3 9.1 2.3 6 4.6 3.7 7.5 3.7c1.8 0 3.5.9 4.5 2.4 1-1.5 2.7-2.4 4.5-2.4 2.9 0 5.2 2.3 5.2 5.4 0 3.9-3 7.2-8.6 11.4-.3.3-.7.4-1.1.4Z"/>',
+  transfer:'<path d="M12 2.3a9.7 9.7 0 1 1 0 19.4 9.7 9.7 0 0 1 0-19.4ZM8.1 7.3 5.7 9.7a.8.8 0 0 0 1.2 1.2l1-1v6a.85.85 0 0 0 1.7 0v-6l1 1a.8.8 0 0 0 1.2-1.2L9.4 7.3a.95.95 0 0 0-1.3 0ZM14.5 8.1v6l-1-1a.8.8 0 0 0-1.2 1.2l2.4 2.4a.95.95 0 0 0 1.3 0l2.4-2.4a.8.8 0 0 0-1.2-1.2l-1 1v-6a.85.85 0 0 0-1.7 0Z"/>',
+  book:'<path d="M6.8 2.5H18a2 2 0 0 1 2 2v12.2H6.8c-.6 0-1.1.1-1.6.4a.8.8 0 0 1-1.2-.7V5.3a2.8 2.8 0 0 1 2.8-2.8ZM8.5 6.7a.8.8 0 0 0 0 1.6h7a.8.8 0 0 0 0-1.6ZM8.5 10.3a.8.8 0 0 0 0 1.6h4.5a.8.8 0 0 0 0-1.6ZM6.3 18.2H20v1.5a1.8 1.8 0 0 1-1.8 1.8H6.3a1.65 1.65 0 0 1 0-3.3Z"/>',
+  bolt:'<path d="M13.9 2.3c.6-.7 1.7-.2 1.5.7l-1.3 6.3h4.5c.9 0 1.4 1 .8 1.7L10.2 21.7c-.6.7-1.7.2-1.5-.7l1.3-6.3H5.5c-.9 0-1.4-1-.8-1.7Z"/>',
+  tasks:'<path d="M10 1.9h4a2.2 2.2 0 0 1 2.1 1.6h.6A2.8 2.8 0 0 1 19.5 6.3v12.9a2.8 2.8 0 0 1-2.8 2.8H7.3a2.8 2.8 0 0 1-2.8-2.8V6.3a2.8 2.8 0 0 1 2.8-2.8h.6A2.2 2.2 0 0 1 10 1.9ZM10 3.5a.7.7 0 0 0-.7.7v.6c0 .4.3.7.7.7h4c.4 0 .7-.3.7-.7v-.6a.7.7 0 0 0-.7-.7ZM15 10.3l-4.1 4.6-1.7-1.7a.95.95 0 0 0-1.3 1.3l2.4 2.4a.95.95 0 0 0 1.4 0l4.8-5.4a.95.95 0 0 0-1.5-1.2Z"/>',
+  compose:'<path d="M7 3.1h6.9l-5.3 5.3a2 2 0 0 0-.5.9l-1 4.4a1.9 1.9 0 0 0 2.3 2.3l4.3-1a2 2 0 0 0 .9-.5L20.9 8.2V17A3.9 3.9 0 0 1 17 20.9H7A3.9 3.9 0 0 1 3.1 17V7A3.9 3.9 0 0 1 7 3.1ZM18.1 2a2.15 2.15 0 0 1 3.05 3.05l-7.9 7.9a1 1 0 0 1-.5.3l-2.5.6a.7.7 0 0 1-.8-.8l.6-2.5a1 1 0 0 1 .3-.5Z"/>',
+  file:'<path d="M6.7 2.5H13v5.2A1.8 1.8 0 0 0 14.8 9.5H20v9.3a2.7 2.7 0 0 1-2.7 2.7H6.7A2.7 2.7 0 0 1 4 18.8V5.2a2.7 2.7 0 0 1 2.7-2.7ZM14.6 3.1v4.3a.5.5 0 0 0 .5.5h4.3ZM8.3 12.4h7.4a.8.8 0 0 1 0 1.6H8.3a.8.8 0 0 1 0-1.6ZM8.3 16.2h4.9a.8.8 0 0 1 0 1.6H8.3a.8.8 0 0 1 0-1.6Z"/>',
+  folder:'<path d="M4.7 4.3h4.1c.7 0 1.3.2 1.8.7l1 .9c.3.3.7.4 1.1.4h6.6A2.7 2.7 0 0 1 22 9v.4H2V7a2.7 2.7 0 0 1 2.7-2.7ZM2 11h20v6.5a2.7 2.7 0 0 1-2.7 2.7H4.7A2.7 2.7 0 0 1 2 17.5Z"/>',
+  mail:'<path d="M2.6 6.3A2.7 2.7 0 0 1 4.9 5h14.2a2.7 2.7 0 0 1 2.3 1.3l-8.3 6.4a1.8 1.8 0 0 1-2.2 0ZM2 7.8l8 6.1a3.3 3.3 0 0 0 4 0l8-6.1v8.5a2.7 2.7 0 0 1-2.7 2.7H4.7A2.7 2.7 0 0 1 2 16.3Z"/>',
+  cal:'<path d="M7.2 2.2a.9.9 0 0 1 .9.9V4h7.8v-.9a.9.9 0 0 1 1.8 0V4h.6A2.7 2.7 0 0 1 21 6.7v1.7H3V6.7A2.7 2.7 0 0 1 5.7 4h.6v-.9a.9.9 0 0 1 .9-.9ZM3 10h18v8.3a2.7 2.7 0 0 1-2.7 2.7H5.7A2.7 2.7 0 0 1 3 18.3ZM6.9 13.6a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0ZM10.9 13.6a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0ZM14.9 13.6a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0ZM6.9 17.3a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0ZM10.9 17.3a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0Z"/>',
+  bell:'<path d="M12 2.4a6.3 6.3 0 0 1 6.3 6.3c0 4 1.1 5.6 2.2 6.9.8 1 .2 2.2-.9 2.2H4.4c-1.1 0-1.7-1.2-.9-2.2 1.1-1.3 2.2-2.9 2.2-6.9A6.3 6.3 0 0 1 12 2.4ZM9.1 19.3h5.8a3 3 0 0 1-5.8 0Z"/>',
+  lock:'<path d="M12 2a4.8 4.8 0 0 1 4.8 4.8v2.7h.2a2.5 2.5 0 0 1 2.5 2.5v6.7a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5V12A2.5 2.5 0 0 1 7 9.5h.2V6.8A4.8 4.8 0 0 1 12 2ZM12 3.9a2.9 2.9 0 0 0-2.9 2.9v2.7h5.8V6.8A2.9 2.9 0 0 0 12 3.9Z"/>',
+  grid:'<path d="M5.3 3h3.4A2.3 2.3 0 0 1 11 5.3v3.4A2.3 2.3 0 0 1 8.7 11H5.3A2.3 2.3 0 0 1 3 8.7V5.3A2.3 2.3 0 0 1 5.3 3ZM15.3 3h3.4A2.3 2.3 0 0 1 21 5.3v3.4a2.3 2.3 0 0 1-2.3 2.3h-3.4A2.3 2.3 0 0 1 13 8.7V5.3A2.3 2.3 0 0 1 15.3 3ZM5.3 13h3.4a2.3 2.3 0 0 1 2.3 2.3v3.4A2.3 2.3 0 0 1 8.7 21H5.3A2.3 2.3 0 0 1 3 18.7v-3.4A2.3 2.3 0 0 1 5.3 13ZM15.3 13h3.4a2.3 2.3 0 0 1 2.3 2.3v3.4a2.3 2.3 0 0 1-2.3 2.3h-3.4a2.3 2.3 0 0 1-2.3-2.3v-3.4a2.3 2.3 0 0 1 2.3-2.3Z"/>',
+  spark:'<path d="M9.8 3.5c.9 5.6 2.9 7.6 8.5 8.5-5.6.9-7.6 2.9-8.5 8.5-.9-5.6-2.9-7.6-8.5-8.5 5.6-.9 7.6-2.9 8.5-8.5ZM18.8 2c.4 2.2 1.2 3 3.4 3.4-2.2.4-3 1.2-3.4 3.4-.4-2.2-1.2-3-3.4-3.4 2.2-.4 3-1.2 3.4-3.4ZM19 15.5c.3 1.9 1 2.6 2.9 2.9-1.9.3-2.6 1-2.9 2.9-.3-1.9-1-2.6-2.9-2.9 1.9-.3 2.6-1 2.9-2.9Z"/>',
+  mic:'<path d="M12 2a4 4 0 0 1 4 4v5.5a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M4.9 11.3a7.1 7.1 0 0 0 14.2 0M12 18.4v2.8M8.7 21.2h6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  pc:'<path d="M4.7 3.3h14.6A2.7 2.7 0 0 1 22 6v8.3a2.7 2.7 0 0 1-2.7 2.7H4.7A2.7 2.7 0 0 1 2 14.3V6a2.7 2.7 0 0 1 2.7-2.7ZM9.7 18.4h4.6l.5 1.7h1.4a.8.8 0 0 1 0 1.6H7.8a.8.8 0 0 1 0-1.6h1.4Z"/>',
+  shield:'<path d="M12.5 2l6.7 2.5c.5.2.8.6.8 1.1v5.6c0 5-3.2 8.4-7.4 10.5a1.3 1.3 0 0 1-1.2 0C7.2 19.6 4 16.2 4 11.2V5.6c0-.5.3-.9.8-1.1L11.5 2a1.5 1.5 0 0 1 1 0ZM15.1 8.3l-4.3 4.9-2-2a.95.95 0 0 0-1.3 1.3l2.7 2.7a1 1 0 0 0 1.4 0l5-5.7a.95.95 0 0 0-1.5-1.2Z"/>',
+  clock:'<path d="M12 2.3a9.7 9.7 0 1 1 0 19.4 9.7 9.7 0 0 1 0-19.4ZM11.1 6.9v5.3c0 .3.2.6.4.7l3.7 2.3a.9.9 0 0 0 1-1.5l-3.3-2.1V6.9a.9.9 0 0 0-1.8 0Z"/>',
+  alert:'<path d="M9.9 3.5a2.45 2.45 0 0 1 4.2 0l7.7 13.4a2.4 2.4 0 0 1-2.1 3.6H4.3a2.4 2.4 0 0 1-2.1-3.6ZM11 8.9l.2 4.9a.8.8 0 0 0 1.6 0l.2-4.9a1 1 0 0 0-2 0ZM10.9 17a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0Z"/>',
+  bag:'<path d="M10.5 3.2h3a2.8 2.8 0 0 1 2.8 2.8v1h3A2.7 2.7 0 0 1 22 9.7v2.6h-9V12a1 1 0 0 0-2 0v.3H2V9.7A2.7 2.7 0 0 1 4.7 7h3V6a2.8 2.8 0 0 1 2.8-2.8ZM10.5 4.8A1.2 1.2 0 0 0 9.3 6v1h5.4V6a1.2 1.2 0 0 0-1.2-1.2ZM2 13.9h9v.3a1 1 0 0 0 2 0v-.3h9v4a2.7 2.7 0 0 1-2.7 2.7H4.7A2.7 2.7 0 0 1 2 17.9Z"/>',
+  contrast:'<path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19ZM12 4.4v15.2a7.6 7.6 0 0 0 0-15.2Z"/>',
+  note:'<path d="M6.7 3h10.6A2.7 2.7 0 0 1 20 5.7v12.6a2.7 2.7 0 0 1-2.7 2.7H6.7A2.7 2.7 0 0 1 4 18.3V5.7A2.7 2.7 0 0 1 6.7 3ZM8.3 7.7a.8.8 0 0 0 0 1.6h7.4a.8.8 0 0 0 0-1.6ZM8.3 11.5a.8.8 0 0 0 0 1.6h7.4a.8.8 0 0 0 0-1.6ZM8.3 15.3a.8.8 0 0 0 0 1.6h3.9a.8.8 0 0 0 0-1.6Z"/>'
+};
+solids.screen=solids.pc;
+/* Chevrons and single strokes read lighter than boxed shapes, so they carry more weight. */
+const weights={send:2.5,check:2.4,right:2.5,down:2.5,back:2.3,x:2.2,plus:2.2,more:3,wave:2.1,cell:2.4};
+/* Small sizes sit beside semibold text and need a heavier line; large ones need a lighter one. */
 function ic(name,n=21){
-  return `<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]||paths.spark}"/></svg>`;
+  const width=weights[name]||(n<=18?2:n>=23?1.65:1.8);
+  return `<svg class="i-${name}" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]||paths.spark}"/></svg>`;
 }
+function glyph(name,n=20){
+  if(!solids[name])return ic(name,n).replace(/stroke-width="[\d.]+"/,'stroke-width="2.2"');
+  return `<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd">${solids[name]}</svg>`;
+}
+/* One recognisable glyph per file family, chosen from the name only. */
+const families=[['sheet',/\.(xlsx?|csv|tsv)$/i],['slides',/\.(pptx?|key)$/i],['pdf',/\.pdf$/i],['picture',/\.(png|jpe?g|webp|gif|bmp|heic)$/i],['note',/\.(md|txt|eml|ics|json|html?|zip)$/i]];
+const fileKind=name=>(families.find(([,test])=>test.test(name||''))||['file'])[0];
+solids.pdf=solids.file;
+/* A phone card in front of a computer card: two plain overlapping shapes, readable at 24 px. */
 function brand(n=34){
-  return `<span class="logo"><svg width="${n}" height="${n}" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 18h4l3-7 4 15 4-18 3 14 2-4h3" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="29" cy="18" r="2" fill="#8fffea"/></svg></span>`
+  return `<span class="logo"><svg width="${n}" height="${n}" viewBox="18 18 72 72" aria-hidden="true"><path class="lg-back" d="M37.5 32 H62.5 A8.5 8.5 0 0 1 69.7 36 H62.5 A11.5 11.5 0 0 0 51 47.5 V63 H37.5 A8.5 8.5 0 0 1 29 54.5 V40.5 A8.5 8.5 0 0 1 37.5 32 Z"/><path class="lg-front" d="M62.5 39 H71.5 A8.5 8.5 0 0 1 80 47.5 V67.5 A8.5 8.5 0 0 1 71.5 76 H62.5 A8.5 8.5 0 0 1 54 67.5 V47.5 A8.5 8.5 0 0 1 62.5 39 Z"/><path class="lg-spark" d="M67 48.5 C67.95 54.4 70.05 56.5 76 57.5 C70.05 58.5 67.95 60.6 67 66.5 C66.05 60.6 63.95 58.5 58 57.5 C63.95 56.5 66.05 54.4 67 48.5 Z"/></svg></span>`
 }
 function devices(){
-  return `<svg class="devices" aria-hidden="true" viewBox="0 0 350 192" fill="none">
-    <defs>
-      <linearGradient id="silver" x1="0" y1=".2" x2=".2" y2="1"><stop stop-color="#fefeff"/><stop offset=".32" stop-color="#99accc"/><stop offset=".48" stop-color="#e9f2ff"/><stop offset=".91" stop-color="#bacbe2"/><stop offset="1" stop-color="#fff"/></linearGradient>
-      <linearGradient id="screen" x1=".1" x2=".85" y1="0" y2="1"><stop stop-color="#113ebf"/><stop offset=".41" stop-color="#3978f2"/><stop offset=".78" stop-color="#5be4ff"/><stop offset="1" stop-color="#dddafa"/></linearGradient>
-      <linearGradient id="pearl" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e6faff"/><stop offset="1" stop-color="#72aafa"/></linearGradient>
-      <linearGradient id="light" x1="0" x2=".7" y1="0" y2=".84"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9d7ff"/></linearGradient>
-      <linearGradient id="ice" x1=".2" y1="0" x2=".75" y2="1"><stop stop-color="#75f8ff"/><stop offset=".38" stop-color="#078dff"/><stop offset="1" stop-color="#3d53e6"/></linearGradient>
-      <radialGradient id="mist"><stop stop-color="#5185e2" stop-opacity=".58"/><stop offset="1" stop-color="#6698e9" stop-opacity="0"/></radialGradient>
-      <clipPath id="wall"><rect x="100" y="23" width="181" height="109" rx="6"/></clipPath>
-      <clipPath id="display"><rect x="57" y="54" width="65" height="124" rx="11"/></clipPath>
-    </defs>
-    <ellipse cx="173" cy="163" rx="115" ry="15" fill="url(#mist)"/>
-    <ellipse cx="89" cy="178" rx="49" ry="10" fill="url(#mist)"/>
-    <path d="M171 126h38l6 33 11 3q5 2 1 4h-74q-4-2 1-4l11-3Z" fill="url(#silver)" stroke="#9eb2ce" stroke-width=".7"/>
-    <path d="M151 165h78" stroke="#809cc2" stroke-width="1.5" stroke-linecap="round"/>
-    <rect x="92" y="15" width="197" height="125" rx="12" fill="#8593aa" stroke="#b3c6df" stroke-width="2"/>
-    <rect x="93" y="15" width="194" height="123" rx="11" fill="#162342" stroke="#fff" stroke-width="1.5"/>
-    <g clip-path="url(#wall)">
-      <rect x="99" y="22" width="183" height="111" fill="url(#screen)"/>
-      <path d="M98 15C146 161 155 45 250 109S275 160 275 160H97Z" fill="#7b66ef" opacity=".74"/>
-      <path d="M95 39C146 181 198 18 264 10H95Z" fill="#8fdcff" opacity=".4"/>
-      <path d="M93 130C177 154 188 59 286 60L283 153H93Z" fill="url(#ice)" stroke="#9adffa"/>
-      <path d="M98 132C197 143 227 54 297 63" stroke="#64d5ff" stroke-width=".8"/>
-      <path d="M110 140C193 145 244 61 295 69" stroke="#93cfff" stroke-width=".8"/>
-      <path d="M122 145C209 139 241 68 296 75" stroke="#bfeaff" stroke-width=".8"/>
-      <path d="M166 142C211 132 270 86 304 88V132Z" fill="url(#light)" opacity=".28"/>
-      <path d="M94 13h160L99 62Z" fill="#fff" opacity=".13"/>
-      <g stroke="#fff" stroke-width="5.5" stroke-linecap="round"><path d="M161 76v6m10-15v23m10-32v42m10-32v20m10-34v49m10-39v29m10-18v6"/></g>
-    </g>
-    <circle cx="192" cy="19" r="1.4" fill="#586882"/>
-    <g transform="rotate(-8 90 118)">
-      <rect x="54" y="51" width="70" height="130" rx="14" fill="#151c36" stroke="url(#silver)" stroke-width="3"/>
-      <g clip-path="url(#display)">
-        <rect x="57" y="54" width="65" height="124" fill="url(#pearl)"/>
-        <path d="M52 117Q71 114 96 69Q113 38 131 41V181H51Z" fill="url(#screen)"/>
-        <path d="M55 171C106 183 85 87 123 80V182H55Z" fill="url(#ice)"/>
-        <path d="M79 185C116 151 90 137 132 106V183Z" fill="#b5dfff" opacity=".8"/>
-        <path d="M65 76Q65 71 70 71H108Q114 71 114 76V98Q114 103 108 103H70Q65 103 65 98Z" fill="white" opacity=".86"/>
-        <path d="M72 81h31m-31 6h22m-22 6h26" stroke="#5d95ed" stroke-width="3.4" stroke-linecap="round"/>
-        <rect x="78" y="57" width="22" height="5" rx="2.5" fill="#131c32"/>
-        <circle cx="89" cy="142" r="14" fill="#fff" opacity=".96"/>
-        <path d="M89 149v-14m-6 6 6-6 6 6" stroke="#1875f4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M79 173h21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
-      </g>
-    </g>
-    <ellipse cx="265" cy="155" rx="41" ry="14" fill="url(#mist)"/>
-    <circle cx="267" cy="128" r="26" stroke="#fff" stroke-width="1.6" fill="url(#light)"/>
-    <circle cx="267" cy="128" r="21" fill="url(#ice)"/>
-    <path d="M257 128l7 7 13-14" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  return `<svg class="devices" aria-hidden="true" viewBox="0 0 320 176" fill="none">
+    <path class="dv-stand" d="M136 132h42l4 22h12a4 4 0 0 1 0 8h-74a4 4 0 0 1 0-8h12Z"/>
+    <rect class="dv-shell" x="56" y="12" width="202" height="126" rx="17"/>
+    <rect class="dv-view" x="63" y="19" width="188" height="112" rx="11"/>
+    <rect class="dv-card" x="77" y="33" width="112" height="84" rx="10"/>
+    <rect class="dv-dot" x="88" y="45" width="18" height="18" rx="5.5"/>
+    <path class="dv-ink" d="M116 50h46M116 58h28"/>
+    <path class="dv-line" d="M90 78h84M90 90h84M90 102h52"/>
+    <rect class="dv-shell dv-lift" x="196" y="50" width="70" height="120" rx="17"/>
+    <rect class="dv-page" x="201" y="55" width="60" height="110" rx="12.5"/>
+    <rect class="dv-line-fill" x="221" y="61" width="20" height="5" rx="2.5"/>
+    <rect class="dv-bubble" x="215" y="76" width="39" height="21" rx="9"/>
+    <rect class="dv-line-fill" x="208" y="103" width="36" height="21" rx="9"/>
+    <circle class="dv-ok" cx="231" cy="143" r="12"/>
+    <path class="dv-tick" d="m225.5 143.5 3.9 3.9 7.3-8.3"/>
   </svg>`
 }

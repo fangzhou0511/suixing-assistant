@@ -33,7 +33,7 @@ const SettingsBackup=(()=>{
     s.personalPrefs=x.personalPrefs;s.voicePrefs=x.voicePrefs;s.design5=x.design5;
   }
   function entry(){
-    return '<div class="list"><button class="entry" data-action="bx-open">'+tile('lock')+
+    return '<div class="list"><button class="entry" data-action="bx-open">'+tile('transfer')+
       '<span class="grow"><b>设置备份与换机</b><small>加密导出或导入个人设置</small></span>'+ic('right',17)+'</button></div>';
   }
   function summary(x){

@@ -6,8 +6,8 @@ const Safety=(()=>{
     return section('安全与维护')+`<div class="list safe-links">
       ${row('lock','lock','应用锁','离开后使用系统验证解锁')}
       ${row('permissions','shield','权限管理','控制这台手机可使用的资料')}
-      ${row('audit','clock','操作记录','查看电脑记录的操作')}
-      ${row('health','power','健康检查与更新','登录状态、版本与安装包')}
+      ${row('audit','list','操作记录','查看电脑记录的操作')}
+      ${row('health','heart','健康检查与更新','登录状态、版本与安装包')}
     </div>`;
   }
   const same=ctx=>!!ctx&&shade===ctx&&ctx.session===s&&s.info.paired&&!gated();
